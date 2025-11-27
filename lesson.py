@@ -1,8 +1,8 @@
-import telebot  # сторонний модуль
+import  telebot
 from telebot import types
 import random
 
-# bot = telebot.TeleBot('7722483195:AAFOzuMTzHijIWREm8tunKBh3RgFguWePl0')
+bot = telebot.TeleBot('7722483195:AAFOzuMTzHijIWREm8tunKBh3RgFguWePl0')
 # @bot.message_handler(commands=['start'])
 # def start(message):
 #     t = f'Саламатсызбы {message.from_user.first_name}!'
@@ -33,11 +33,10 @@ import random
 #
 #
 # bot.polling(none_stop=True)
-
-
+#
+#
 # "class work"
-
-
+#
 # bot = telebot.TeleBot('7722483195:AAFOzuMTzHijIWREm8tunKBh3RgFguWePl0')
 #
 # compliment = [
@@ -65,41 +64,49 @@ import random
 #     compliments = random.choice(compliment)
 #     bot.send_message(message.chat.id, random.choice(compliments))
 #
-#
-#
 # bot.polling(none_stop=True)
-
 
 # "Кнопки"
 
-# @bot.message_handler(commands=['start'])
-# def start(message):
-#     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-#     btn1 = types.KeyboardButton('Поздороваться')
-#     btn2 = types.KeyboardButton('Задать вопрос')
-#     markup.add(btn1, btn2)
-#     bot.send_message(message.chat.id, text='Вебери кнопку ниже', reply_markup=markup)
-# @bot.message_handler(content_types=['text'])
-# def func(message):
-#     if (message.text == 'Поздороваться'):
-#         bot.send_message(message.chat.id, text=f'Привет ... {message.from_user.first_name}')
-#     elif (message.text == 'Задать вопрос'):
-#         markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-#         btn1 = types.KeyboardButton("кто мой создатель?")
-#         btn2 = types.KeyboardButton("Что я могу?")
-#         btn3 = types.KeyboardButton("Вернутся в главную меню!")
-#         markup.add(btn1, btn2, btn3)
-#         bot.send_message(message.chat.id, text="Выбери вопрос", reply_markup=markup)
-#     elif (message.text == 'Вернуться в главное меню!'):
-#         markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-#         btn1 = types.KeyboardButton('Поздороваться')
-#         btn2 = types.KeyboardButton('Задать вопрос?')
-#         markup.add(btn1,btn2)
-#         bot.send_message(message.chat.id, text='Вы вернулись в главное меню!', reply_markup=markup)
-#
-#
-#
-# bot.polling(none_stop=True)
+@bot.message_handler(commands=['start'])
+def start(message):
+    markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    btn1 = types.KeyboardButton('Поздороваться')
+    btn2 = types.KeyboardButton('Задать вопрос')
+    markup.add(btn1, btn2)
+    bot.send_message(message.chat.id, text='Вебери кнопку ниже', reply_markup=markup)
+
+@bot.message_handler(content_types=['text'])
+def func(message):
+    if (message.text == 'Поздороваться'):
+        bot.send_message(message.chat.id, text=f'Привет ... {message.from_user.first_name}')
+
+    elif (message.text == 'Задать вопрос'):
+        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+        btn1 = types.KeyboardButton('кто мой создатель?')
+        btn2 = types.KeyboardButton('Что я могу?')
+        btn3 = types.KeyboardButton('Вернутся в главную меню!')
+        markup.add(btn1, btn2, btn3)
+        bot.send_message(message.chat.id, text='Выбери вопрос',reply_markup=markup)
+
+    elif (message.text == 'кто мой создатель?'):
+        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+        bot.send_message(message.chat.id, text=f'Мой создатель Азамат',reply_markup=markup)
+
+    elif (message.text == 'Что я могу?'):
+        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+        bot.send_message(message.chat.id, text=f'Я могу отвечать на простые вопросы и отправлять фотки',reply_markup=markup)
+
+    elif (message.text == 'Вернуться в главную меню!'):
+        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+        btn1 = types.KeyboardButton('Поздороваться')
+        btn2 = types.KeyboardButton('Задать вопрос?')
+        markup.add(btn1,btn2)
+        bot.send_message(message.chat.id, text=f'Вы вернулись в главную меню!',reply_markup=markup)
+
+
+
+bot.polling(none_stop=True)
 
 
 
