@@ -81,7 +81,7 @@ def func(message):
     if (message.text == 'Поздороваться'):
         bot.send_message(message.chat.id, text=f'Привет ... {message.from_user.first_name}')
 
-    elif (message.text == 'Задать вопрос'):
+    elif (message.text == 'Задать вопрос?'):
         markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
         btn1 = types.KeyboardButton('кто мой создатель?')
         btn2 = types.KeyboardButton('Что я могу?')
@@ -97,7 +97,7 @@ def func(message):
         markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
         bot.send_message(message.chat.id, text=f'Я могу отвечать на простые вопросы и отправлять фотки',reply_markup=markup)
 
-    elif (message.text == 'Вернуться в главную меню!'):
+    elif (message.text == 'Вернутся в главную меню!'):
         markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
         btn1 = types.KeyboardButton('Поздороваться')
         btn2 = types.KeyboardButton('Задать вопрос?')
